@@ -6,6 +6,9 @@ function App() {
   const [userData, setUserData] = useState(null);
 
   useEffect(() => {
+    document.title = `Welcome, ${userName}`;
+  }, [userName]);
+  useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users/1")
       .then(response => response.json())
       .then(data => {
@@ -14,8 +17,14 @@ function App() {
       .catch(error => console.error("Error fetching user:", error));
   }, []);
   useEffect(() => {
-    document.title = `Welcome, ${userName}`;
-  }, [userName]);
+    const handleWindowClick = () => {
+      console.log("Window was clicked!");
+    };
+    window.addEventListener("click", handleWindowClick);
+    return () => {
+      window.removeEventListener("click", handleWindowClick);
+    };
+  }, []);
 
   return(
     <div>
